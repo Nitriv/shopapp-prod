@@ -1,12 +1,18 @@
 FROM python:3.12-slim
 
+ENV PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1 \
+    POETRY_VIRTUALENVS_CREATE=false \
+    POETRY_NO_INTERACTION=1
+
 WORKDIR /app
 
-# 1. Сначала только зависимости
-COPY requirements.txt .
-RUN pip install --no-cache-dir -r requirements.txt
 
-# 2. Потом весь код
+RUN pip install --no-cache-dir poetry
+COPY pyproject.toml poetry.lock ./
+RUN poetry install --no-root --only main
+
+
 COPY . .
 
 EXPOSE 8000
