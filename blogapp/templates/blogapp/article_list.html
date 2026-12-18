@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Список статей</title>
+    <style>
+        .article {
+            border: 1px solid #ccc;
+            padding: 15px;
+            margin-bottom: 15px;
+            border-radius: 5px;
+        }
+        .meta {
+            color: #555;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+    <h1>Статьи блога</h1>
+
+    {% for article in articles %}
+        <div class="article">
+            <h2>
+                <a href="{% url 'article_detail' article.pk %}">{{ article.title }}</a>
+            </h2>
+            <p class="meta">
+                Опубликовано: {{ article.pub_date|date:"d.m.Y H:i" }} <br>
+                Автор: <strong>{{ article.author.name }}</strong> <br>
+                Категория: {{ article.category.name }}
+            </p>
+            <p>
+                Тэги:
+                {% for tag in article.tags.all %}
+                    #{{ tag.name }}{% if not forloop.last %}, {% endif %}
+                {% empty %}
+                    <em>нет тэгов</em>
+                {% endfor %}
+            </p>
+        </div>
+    {% empty %}
+        <p>Статей пока нет.</p>
+    {% endfor %}
+</body>
+</html>

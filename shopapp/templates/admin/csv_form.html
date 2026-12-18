@@ -1,0 +1,11 @@
+{% extends "admin/base_site.html" %}
+
+{% block content %}
+    <h1>Импорт заказов из CSV</h1>
+    <form method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit" class="default">Импортировать</button>
+        <a href="{% url 'admin:shopapp_order_changelist' %}" class="button cancel-link">Отмена</a>
+    </form>
+{% endblock %}

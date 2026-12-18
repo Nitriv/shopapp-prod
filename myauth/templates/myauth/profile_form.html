@@ -1,0 +1,17 @@
+{% extends "shopapp/base.html" %}
+{% block content %}
+    <h2>Редактирование профиля</h2>
+    
+    <!-- Показываем текущий аватар перед формой -->
+    {% if object.avatar %}
+        <p>Текущий аватар:</p>
+        <img src="{{ object.avatar.url }}" style="max-width: 150px; margin-bottom: 20px;">
+    {% endif %}
+
+    <form method="post" enctype="multipart/form-data"> <!-- ОБЯЗАТЕЛЬНО enctype для файлов -->
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit" class="btn btn-primary">Сохранить</button>
+        <a href="{% url 'about_me' %}">Отмена</a>
+    </form>
+{% endblock %}

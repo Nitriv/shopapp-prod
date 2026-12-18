@@ -1,0 +1,4 @@
+delivery_address,promo_code,user_id,products
+"ул. Ленина, д. 10",PROMO10,1,1;2
+"ул. Мира, д. 5",,1,1
+"Проспект Победы, д. 7",SALE50,1,2

@@ -1,0 +1,31 @@
+{% extends "shopapp/base.html" %}
+
+{% block title %}Список товаров{% endblock %}
+
+{% block content %}
+    <h2>Наши товары:</h2>
+
+    <!-- ТЕГ 1: if (проверяем, есть ли товары) -->
+    {% if products %}
+        <ul>
+        <!-- ТЕГ 2: for (перебираем товары) -->
+        {% for product in products %}
+            <li>
+                <!-- ФИЛЬТР 1: upper (делает первую букву/все буквы заглавными) -->
+                <strong>{{ product.name|upper }}</strong> - 
+                {{ product.price }} руб. 
+                
+                <!-- ФИЛЬТР 2: default (если описание пустое, выведет текст в скобках) -->
+                <em>({{ product.description|default:"Описание отсутствует" }})</em>
+            </li>
+        {% endfor %}
+        </ul>
+    {% else %}
+        <p>Товаров пока нет.</p>
+    {% endif %}
+
+    <hr>
+    <!-- ФИЛЬТР 3: length (считает количество элементов в списке) -->
+    <p>Всего товаров в каталоге: {{ products|length }}</p>
+
+{% endblock %}

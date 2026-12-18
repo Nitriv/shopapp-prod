@@ -1,0 +1,11 @@
+{% extends "shopapp/base.html" %}
+{% block content %}
+    <h2>Меню приложения</h2>
+    <ul>
+        <li><a href="{% url 'products_list' %}">Список продуктов</a></li>
+        <li><a href="{% url 'orders_list' %}">Список заказов</a></li>
+        <hr>
+        <li><a href="{% url 'product_create' %}">➕ Добавить продукт</a></li>
+        <li><a href="{% url 'order_create' %}">➕ Создать заказ</a></li>
+    </ul>
+{% endblock %}

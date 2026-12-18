@@ -1,0 +1,14 @@
+{% extends "shopapp/base.html" %}
+
+{% block content %}
+    <h2>Создать новый продукт</h2>
+    
+    <form method="post">
+        {% csrf_token %}
+
+        {{ form.as_p }}
+        
+        <button type="submit">Сохранить продукт</button>
+        <a href="{% url 'products_list' %}">Отмена</a>
+    </form>
+{% endblock %}

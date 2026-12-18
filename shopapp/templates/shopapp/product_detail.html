@@ -1,0 +1,15 @@
+{% extends "shopapp/base.html" %}
+{% block content %}
+    <h2>Продукт: {{ object.name }}</h2>
+    <p>Цена: {{ object.price }} руб.</p>
+    <p>Описание: {{ object.description }}</p>
+    <p>Скидка: {{ object.discount }}%</p>
+    
+    <hr>
+    <h3>Действия:</h3>
+    <ul>
+        <li><a href="{% url 'products_list' %}">← Вернуться к списку продуктов</a></li>
+        <li><a href="{% url 'product_update' object.pk %}">✎ Обновить продукт</a></li>
+        <li><a href="{% url 'product_archive' object.pk %}">🗑 Архивировать продукт</a></li>
+    </ul>
+{% endblock %}

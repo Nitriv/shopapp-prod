@@ -1,0 +1,22 @@
+{% extends "shopapp/base.html" %}
+{% block content %}
+    <h2>Профиль: {{ profile.user.username }}</h2>
+    
+    <!-- Аватар (если есть) -->
+    {% if profile.avatar %}
+        <img src="{{ profile.avatar.url }}" alt="Avatar" style="max-width: 200px; border-radius: 50%;">
+    {% else %}
+        <p><strong>Аватар отсутствует</strong></p>
+    {% endif %}
+
+    <p><strong>О себе:</strong> {{ profile.bio|default:"Не заполнено" }}</p>
+
+    <hr>
+    
+    <!-- ПРОВЕРКА ПРАВ В ШАБЛОНЕ -->
+    {% if user.is_staff or user == profile.user %}
+        <a href="{% url 'profile_update' profile.pk %}" class="btn">✎ Обновить профиль</a>
+    {% endif %}
+    
+    <a href="{% url 'users_list' %}">← Назад к списку</a>
+{% endblock %}

@@ -1,0 +1,14 @@
+{% extends "shopapp/base.html" %}
+{% block content %}
+    <h2>Обо мне ({{ user.username }})</h2>
+    
+    {% if user.profile.avatar %}
+        <img src="{{ user.profile.avatar.url }}" alt="Avatar" style="max-width: 200px; border-radius: 50%;">
+    {% else %}
+        <p><strong>У вас пока нет аватарки.</strong></p>
+    {% endif %}
+
+    <p><strong>О себе:</strong> {{ user.profile.bio|default:"Не заполнено" }}</p>
+
+    <a href="{% url 'profile_update' user.profile.pk %}" class="btn">✎ Изменить аватар</a>
+{% endblock %}

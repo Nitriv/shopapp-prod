@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>{% block title %}Мой магазин{% endblock %}</title>
+</head>
+<body>
+    <header>
+        <h1>Добро пожаловать в ShopApp!</h1>
+        <hr>
+    </header>
+
+    <main>
+        <!-- Сюда дочерние шаблоны будут вставлять свой контент -->
+        {% block content %}
+        {% endblock %}
+    </main>
+
+    <footer>
+        <hr>
+        <nav>
+            <div>
+                <a href="{% url 'shop_index' %}">🏠 Главная</a>
+                <a href="{% url 'products_list' %}">📦 Продукты</a>
+                <a href="{% url 'orders_list' %}">🛒 Заказы</a>
+                {% if perms.shopapp.add_product %}
+                    <a href="{% url 'product_create' %}">➕ Добавить продукт</a>
+                {% endif %}
+                <a href="{% url 'order_create' %}">➕ Создать заказ</a>
+            </div>
+
+            <div class="user-info">
+                {% if user.is_authenticated %}
+                    <!-- Если пользователь вошел в систему -->
+                    Привет, <strong>{{ user.username }}</strong>! |
+                    <form action="{% url 'logout' %}" method="post" style="display: inline;">
+                        {% csrf_token %}
+                        <button type="submit" style="background: none; border: none; color: red; cursor: pointer; font-weight: bold; font-family: inherit; padding: 0; font-size: 16px;">
+                        Выйти
+                        </button>
+                    </form>
+                {% else %}
+                    <!-- Если пользователь НЕ вошел в систему -->
+                    <a href="{% url 'login' %}">Войти</a>
+                {% endif %}
+            </div>
+
+        </nav>
+        <hr>
+
+        <p>2026 Все права защищены</p>
+    </footer>
+</body>
+</html>

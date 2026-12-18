@@ -1,0 +1,11 @@
+{% extends "shopapp/base.html" %}
+{% block content %}
+    <h2>Вы уверены?</h2>
+    <p>Вы действительно хотите архивировать продукт <strong>"{{ product.name }}"</strong>?</p>
+    
+    <form method="post">
+        {% csrf_token %}
+        <button type="submit" style="background: red; color: white; padding: 10px;">Да, архивировать</button>
+        <a href="{% url 'product_detail' product.pk %}">Отмена</a>
+    </form>
+{% endblock %}

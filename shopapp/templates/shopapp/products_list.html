@@ -1,0 +1,18 @@
+{% extends "shopapp/base.html" %}
+{% block content %}
+    <h2>Наши продукты</h2>
+    <ul>
+        {% for product in products %}
+            <li>
+                <!-- Ссылка на детали продукта -->
+                <a href="{% url 'product_detail' product.pk %}">
+                    <strong>{{ product.name }}</strong>
+                </a>
+                — {{ product.price }} руб.
+            </li>
+        {% empty %}
+            <li>Продуктов пока нет.</li>
+        {% endfor %}
+    </ul>
+    <a href="{% url 'product_create' %}" class="btn">Добавить продукт</a>
+{% endblock %}

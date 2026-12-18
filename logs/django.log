@@ -1,0 +1,7 @@
+INFO 2026-12-16 13:28:35,136 autoreload Watching for file changes with StatReloader
+INFO 2026-12-16 13:43:35,547 autoreload C:\Users\Николай\PycharmProjects\python_django\import_export\mysite\mysite\urls.py changed, reloading.
+INFO 2026-12-16 13:43:36,371 autoreload Watching for file changes with StatReloader
+INFO 2026-12-16 13:57:42,606 autoreload Watching for file changes with StatReloader
+INFO 2026-12-16 13:59:29,513 autoreload Watching for file changes with StatReloader
+WARNING 2026-12-16 13:59:33,412 log Not Found: /favicon.ico
+WARNING 2026-12-16 13:59:33,465 log Not Found: /favicon.ico

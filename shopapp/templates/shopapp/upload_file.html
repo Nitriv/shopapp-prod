@@ -1,0 +1,12 @@
+{% extends "shopapp/base.html" %}
+
+{% block content %}
+    <h2>Загрузка файла</h2>
+    <p>Максимальный размер файла: 1 МБ</p>
+    
+    <form method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+        <input type="file" name="my_file" required>
+        <button type="submit">Загрузить</button>
+    </form>
+{% endblock %}

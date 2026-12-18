@@ -1,0 +1,22 @@
+{% extends "shopapp/base.html" %}
+{% block content %}
+    <h2>Наши заказы</h2>
+    <ul>
+        {% for order in orders %}
+            <li>
+                <a href="{% url 'order_detail' order.pk %}">
+                    <strong>Заказ №{{ order.pk }}</strong>
+                </a>
+                — Покупатель: {{ order.user.username }}<br>
+                <small>Товары:
+                    {% for product in order.products.all %}
+                        {{ product.name }}{% if not forloop.last %}, {% endif %}
+                    {% endfor %}
+                </small>
+            </li>
+        {% empty %}
+            <li>Заказов пока нет.</li>
+        {% endfor %}
+    </ul>
+    <a href="{% url 'order_create' %}" class="btn">Создать заказ</a>
+{% endblock %}

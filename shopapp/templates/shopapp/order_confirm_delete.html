@@ -1,0 +1,11 @@
+{% extends "shopapp/base.html" %}
+{% block content %}
+    <h2>Удаление заказа</h2>
+    <p>Вы уверены, что хотите <strong>безвозвратно удалить</strong> заказ №{{ object.pk }}?</p>
+    
+    <form method="post">
+        {% csrf_token %}
+        <button type="submit" style="background: red; color: white; padding: 10px;">Да, удалить навсегда</button>
+        <a href="{% url 'order_detail' object.pk %}">Отмена</a>
+    </form>
+{% endblock %}

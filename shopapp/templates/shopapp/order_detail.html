@@ -1,0 +1,21 @@
+{% extends "shopapp/base.html" %}
+{% block content %}
+    <h2>Заказ №{{ object.pk }}</h2>
+    <p><strong>Покупатель:</strong> {{ object.user.username }}</p>
+    <p><strong>Адрес доставки:</strong> {{ object.delivery_address }}</p>
+    <p><strong>Промокод:</strong> {{ object.promo_code }}</p>
+    <p><strong>Товары в заказе:</strong></p>
+    <ul>
+        {% for product in object.products.all %}
+            <li>{{ product.name }} ({{ product.price }} руб.)</li>
+        {% endfor %}
+    </ul>
+
+    <hr>
+    <h3>Действия:</h3>
+    <ul>
+        <li><a href="{% url 'orders_list' %}">← Вернуться к списку заказов</a></li>
+        <li><a href="{% url 'order_update' object.pk %}">✎ Обновить заказ</a></li>
+        <li><a href="{% url 'order_delete' object.pk %}">❌ Удалить заказ</a></li>
+    </ul>
+{% endblock %}
